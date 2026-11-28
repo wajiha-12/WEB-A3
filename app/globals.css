@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Brand palette carried over from the original Auth.css / Dashboard.css */
 @theme {
   --color-brand-50: #f8f4f1;
   --color-brand-100: #f0e5dc;
