@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Brand palette carried over from the original Auth.css / Dashboard.css */
+@theme {
+  --color-brand-50: #f8f4f1;
+  --color-brand-100: #f0e5dc;
+  --color-brand-200: #e0cbb9;
+  --color-brand-500: #a07f68;
+  --color-brand-600: #8d6d5a;
+  --color-brand-700: #6f5444;
+  --color-brand-900: #3a2c25;
+  --color-sun: #ffd166;
+  --color-berry: #d94f5c;
+  --color-leaf: #2f7d5b;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fbf9f7;
+  color: #2f2a27;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
