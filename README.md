@@ -126,7 +126,8 @@ components/WelcomeRedirect.tsx
 components/Navbar.tsx
 components/Footer.tsx
 
-SHARED FILES built by all members together
+
+----
 context/AppContext.tsx
 types/index.ts
 data/pets.ts
