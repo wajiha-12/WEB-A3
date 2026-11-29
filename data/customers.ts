@@ -11,8 +11,9 @@ export const initialCustomers: Customer[] = [
 
 export const initialAccounts: Account[] = [
   { email: "admin@furever.com", password: "admin123", role: "admin", refId: "admin" },
-  { email: "ayesha@furever.com", password: "vet12345", role: "vet", refId: "v1" },
-  { email: "bilal@furever.com", password: "vet12345", role: "vet", refId: "v2" },
+  { email: "wajihaa@furever.com", password: "vet12345", role: "vet", refId: "v1" },
+  { email: "hanaa@furever.com", password: "vet12345", role: "vet", refId: "v2" },
+  { email: "afnan@furever.com", password: "vet12345", role: "vet", refId: "v3" },
   { email: "sara@example.com", password: "user1234", role: "user", refId: "u1" },
   { email: "hamza@example.com", password: "user1234", role: "user", refId: "u2" },
   { email: "omar@example.com", password: "user1234", role: "user", refId: "u4" },
