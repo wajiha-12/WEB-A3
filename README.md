@@ -51,11 +51,7 @@ Admin routes
 /admin/customers/ban: lets the admin ban or unban customers
 
 Contribution:
-Hanaa:
-Afnan:
-Wajiha: 
-
-1. customer side
+1. Wajiha: customer side
 
 Pages
 app/(customer)/layout.tsx
@@ -78,7 +74,7 @@ components/BookingWizard.tsx
 components/PetForm.tsx
 components/PetCard.tsx
 
-2. vet side
+2. Afnan: vet side
 
 Pages
 app/vet/layout.tsx
@@ -95,7 +91,7 @@ components/AppointmentList.tsx
 components/ProfileForm.tsx
 components/StatCards.tsx
 
-3.admin side and public pages
+3.Hanaa: admin side and public pages
 
 Pages
 app/layout.tsx
@@ -128,6 +124,7 @@ components/Footer.tsx
 
 
 ----
+all:
 context/AppContext.tsx
 types/index.ts
 data/pets.ts
