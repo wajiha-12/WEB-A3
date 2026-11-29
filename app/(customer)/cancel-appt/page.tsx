@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CancelAppointmentsPage() {
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <SectionHeading as="h1" title="Cancel appointments" subtitle="You can only cancel appointments that are pending vet approval." />
       <AppointmentList role="user" statuses={["Pending"]} mode="cancel" emptyMessage="No pending appointments that can be canceled." />
     </div>

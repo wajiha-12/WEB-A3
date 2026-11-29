@@ -27,17 +27,15 @@ const sections = [
 export default function VetDashboardPage() {
   return (
     <>
-      <UserGreeting subtitle="Manage your appointments, pets, and vet profile in one place." />
+      <UserGreeting subtitle="Manage your appointments, petsand vet profile in one place." />
       <StatCards role="vet" />
-      <div>
+      <div className="space-y-10">
         {sections.map((s) => (
           <section key={s.title}>
             <SectionHeading title={s.title} />
-
-            <div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {s.cards.map((c) => <ActionCard key={c.title} {...c} />)}
             </div>
-            
           </section>
         ))}
       </div>

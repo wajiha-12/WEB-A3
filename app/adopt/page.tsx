@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AdoptPage() {
   return (
     <>
-      <SectionHeading as="h1" title="Pets" subtitle="Search by name, breed or status, filter by species, and sort the list." />
+      <SectionHeading as="h1" title="Pets" subtitle="Search by name, breed or status, filter by species and sort the list." />
       <PetBrowser />
     </>
   );

@@ -29,20 +29,18 @@ const sections = [
 export default function CustomerDashboardPage() {
   return (
     <>
-      <UserGreeting subtitle="Appointments, pets, and profile management in one place." />
+      <UserGreeting subtitle="Appointments, petsand profile management in one place." />
       <StatCards role="user" />
-      
-      <div>
+      <div className="space-y-10">
         {sections.map((s) => (
           <section key={s.title}>
             <SectionHeading title={s.title} />
-            <div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {s.cards.map((c) => <ActionCard key={c.title} {...c} />)}
             </div>
           </section>
         ))}
       </div>
-      
     </>
   );
 }

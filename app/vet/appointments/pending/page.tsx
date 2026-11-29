@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ApprovedAppointmentsPage() {
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <SectionHeading as="h1" title="Approved appointments" subtitle="Add visit notes to complete an appointment." />
       <AppointmentList role="vet" statuses={["Approved"]} mode="complete" emptyMessage="No approved appointments to complete." />
     </div>

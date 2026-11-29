@@ -137,5 +137,100 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const removePet = useCallback((id: string) => setPets((prev) => prev.filter((p) => p.id !== id)), []);
 
   
+  const adoptPet: AppContextValue["adoptPet"] = useCallback((petId, phone, address) => {
+    if (!user || user.role !== "user") 
+      return { ok: false, message: "Please log in as a customer to adopt a pet." };
+    
+    const pet = pets.find((p) => p.id === petId);
+    
+    if (!pet || pet.status !== "Available") 
+      return { ok: false, message: "This pet is no longer available." };
+    
+    setPets((prev) => prev.map((p) => (p.id === petId ? { ...p, status: "Adopted", adoptedBy: user.id, adoptionDate: todayISO() } : p)));
+    setCustomers((prev) => prev.map((c) => (c.id === user.id ? { ...c, phoneNumber: phone, address } : c)));
+    
+    return { ok: true, message: `${pet.name} is now yours. Congratulations!` };
+  }, [user, pets]);
+
   /* ---------- vets ---------- */
- 
+  const addVet: AppContextValue["addVet"] = useCallback((input) => {
+    if (accounts.some((a) => a.email.toLowerCase() === input.email.toLowerCase())) {
+      return { ok: false, message: "A user with this email already exists." };
+    }
+    const id = `v${Date.now()}`;
+    const { password, ...rest } = input;
+    setVets((prev) => [...prev, { ...rest, id, status: "Active" }]);
+    setAccounts((prev) => [...prev, { email: input.email, password, role: "vet", refId: id }]);
+    return { ok: true, message: `${input.name} was added.` };
+  }, [accounts]);
+
+  const deactivateVet: AppContextValue["deactivateVet"] = useCallback((id) => {
+    if (appointments.some((a) => a.vetId === id && activeStatuses.includes(a.status))) {
+      return { ok: false, message: "This vet has pending or approved appointments." };
+   
+    }
+    setVets((prev) => prev.map((v) => (v.id === id ? { ...v, status: "Inactive" } : v)));
+    
+    return { ok: true, message: "Vet successfully deactivated." };
+  
+  }, [appointments]);
+
+  const updateVet = useCallback((id: string, changes: Partial<Vet>) => {
+    setVets((prev) => prev.map((v) => (v.id === id ? { ...v, ...changes } : v)));
+    if (changes.name) setUser((u) => (u && u.id === id ? { ...u, name: changes.name as string } : u));
+  }, []);
+
+  const getAvailableVets = useCallback((date: string, start: string, end: string) =>
+    vets.filter((v) => v.status === "Active" && !appointments.some((a) => a.vetId === v.id && isBlockingAppointment(a, date, start, end))),
+  [vets, appointments]);
+
+  /* ---------- customers ---------- */
+  const toggleBan = useCallback((id: string) => {
+    setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, banned: !c.banned } : c)));
+  }, []);
+
+  const updateCustomer = useCallback((id: string, changes: Partial<Customer>) => {
+    setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, ...changes } : c)));
+    if (changes.name) setUser((u) => (u && u.id === id ? { ...u, name: changes.name as string } : u));
+  }, []);
+
+  /* ---------- appointments ---------- */
+  const bookAppointment = useCallback((data: NewAppointment): Appointment => {
+    const appt: Appointment = { ...data, id: `a${Date.now()}`, status: "Pending", notes: "" };
+    setAppointments((prev) => [appt, ...prev]);
+    
+    return appt;
+  }, []);
+
+  const setStatus = (id: string, status: Appointment["status"], extra: Partial<Appointment> = {}) =>
+    setAppointments((prev) => prev.map((a) => (a.id === id ? { ...a, status, ...extra } : a)));
+
+  const cancelAppointment = useCallback((id: string) => setStatus(id, "Canceled"), []);
+  const decideAppointment = useCallback((id: string, status: "Approved" | "Rejected") => setStatus(id, status), []);
+  const completeAppointment = useCallback((id: string, notes: string) => setStatus(id, "Done", { notes }), []);
+
+  const rescheduleAppointment: AppContextValue["rescheduleAppointment"] = useCallback((id, date, start, end) => {
+    const current = appointments.find((a) => a.id === id);
+    if (!current) return { ok: false, message: "Appointment not found." };
+    const clash = appointments.some((a) => a.id !== id && a.vetId === current.vetId && isBlockingAppointment(a, date, start, end));
+    if (clash) return { ok: false, message: "The vet is already booked at that time. Choose another slot." };
+    setAppointments((prev) => prev.map((a) => (a.id === id ? { ...a, date, startTime: start, endTime: end } : a)));
+    return { ok: true, message: "Appointment rescheduled." };
+  }, [appointments]);
+
+  const value = useMemo<AppContextValue>(() => ({
+    user, login, signup, logout,
+    pets, addPet, updatePet, removePet, adoptPet,
+    vets, addVet, deactivateVet, updateVet, getAvailableVets,
+    customers, toggleBan, updateCustomer,
+    appointments, bookAppointment, cancelAppointment, rescheduleAppointment, decideAppointment, completeAppointment,
+  }), [user, login, signup, logout, pets, addPet, updatePet, removePet, adoptPet, vets, addVet, deactivateVet, updateVet, getAvailableVets, customers, toggleBan, updateCustomer, appointments, bookAppointment, cancelAppointment, rescheduleAppointment, decideAppointment, completeAppointment]);
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+}
+
+export function useApp(): AppContextValue {
+  const ctx = useContext(AppContext);
+  if (!ctx) throw new Error("useApp must be used inside <AppProvider>");
+  return ctx;
+}

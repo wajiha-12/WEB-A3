@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/hp/Desktop/WEB-A3/app/not-found.tsx"],"sourcesContent":["import Button from \"@/components/Button\";\n\nexport default function NotFound() {\n  return (\n    <div className=\"py-20 text-center\">\n      <p className=\"text-5xl\">🐾</p>\n      <h1 className=\"mt-4 text-3xl font-bold text-brand-900\">We could not find that page</h1>\n      <p className=\"mx-auto mt-2 max-w-md text-brand-700\">The pet or page you are looking for may have moved or never existed.</p>\n      <div className=\"mt-6 flex justify-center gap-3\">\n        <Button href=\"/\">Go home</Button>\n        <Button href=\"/adopt\" variant=\"secondary\">Browse pets</Button>\n      </div>\n    </div>\n  );\n}\n"],"names":["NotFound","className","Button","href","variant"],"mappings":";;;;;;;;;;;;AAEe,SAASA;IACtB,qBACE,8OAAC;QAAIC,WAAU;;0BACb,8OAAC;gBAAEA,WAAU;0BAAW;;;;;;0BACxB,8OAAC;gBAAGA,WAAU;0BAAyC;;;;;;0BACvD,8OAAC;gBAAEA,WAAU;0BAAuC;;;;;;0BACpD,8OAAC;gBAAIA,WAAU;;kCACb,8OAACC;wBAAOC,MAAK;kCAAI;;;;;;kCACjB,8OAACD;wBAAOC,MAAK;wBAASC,SAAQ;kCAAY;;;;;;;;;;;;;;;;;;AAIlD"}}]
+}

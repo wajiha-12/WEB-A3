@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function WaitingAppointmentsPage() {
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <SectionHeading as="h1" title="Waiting appointments" subtitle="Customers are waiting for your decision." />
       <AppointmentList role="vet" statuses={["Pending"]} mode="decide" emptyMessage="No appointments are waiting for approval." />
     </div>

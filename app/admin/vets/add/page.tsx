@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AddVetPage() {
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <SectionHeading as="h1" title="Add vet" />
       <VetForm />
     </div>
