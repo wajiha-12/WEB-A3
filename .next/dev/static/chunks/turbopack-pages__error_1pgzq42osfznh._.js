@@ -189,7 +189,7 @@ contextPrototype.s = esmExport;
  * ```
  *
  * The list is a flat sequence of groups. Each group starts with the source the exports come from,
- * followed by that group's entriesand is terminated by the `0` sentinel (or the end of the list).
+ * followed by that group's entries, and is terminated by the `0` sentinel (or the end of the list).
  *
  * The group head is either a **module id**, which is instantiated here:
  *
@@ -234,7 +234,7 @@ contextPrototype.s = esmExport;
  * group, exactly as it does for {@link EsmExport}.
  *
  * Only the source descriptor's payload (value or getter) is reused. {@link esm} still defines a
- * fresh enumerable, non-configurable destination propertyand no source setter is ever forwarded.
+ * fresh enumerable, non-configurable destination property, and no source setter is ever forwarded.
  */ function esmReexport(list, id) {
     const bindings = [];
     let i = 0;
@@ -945,7 +945,7 @@ function loadChunkByUrlInternal(sourceType, sourceData, chunkEntry) {
     if (SUPPORT_COMPONENT_CHUNKS) {
         // A merged chunk arrives as a `[url, componentChunkPaths, componentChunkSizes]` array. Register
         // the components so a by-URL load of this merged chunk — now or from a later navigation — can
-        // be splitand so `registerChunk` can mark them available when the whole chunk loads.
+        // be split, and so `registerChunk` can mark them available when the whole chunk loads.
         let chunkUrl;
         let components;
         if (typeof chunkEntry === 'string') {
@@ -1160,7 +1160,7 @@ function isCss(chunkUrl) {
  *
  * This file contains the complete HMR implementation that's shared between
  * browser and Node.js runtimes. It manages module hot state, dependency
- * tracking, the module.hot APIand the full HMR update flow.
+ * tracking, the module.hot API, and the full HMR update flow.
  */ /**
  * The development module cache shared across the runtime.
  * Browser runtime declares this directly.
@@ -1812,7 +1812,7 @@ function formatDependencyChain(dependencyChain) {
 }
 /**
  * Internal implementation that orchestrates the full HMR update flow:
- * invalidation, disposaland application of new modules.
+ * invalidation, disposal, and application of new modules.
  *
  * @param autoAcceptRootModules - If true, root modules auto-accept updates without explicit module.hot.accept()
  */ function applyInternal(outdatedModules, outdatedDependencies, disposedModules, newModuleFactories, moduleFactories, devModuleCache, instantiateModuleFn, applyModuleFactoryNameFn, autoAcceptRootModules) {
@@ -1991,7 +1991,7 @@ const DUMMY_REFRESH_CONTEXT = {
             // with the previous exports.
             //
             // For example, if you add/remove/change exports, we'll want to
-            // re-execute the importing modulesand force those components to
+            // re-execute the importing modules, and force those components to
             // re-render. Similarly, if you convert a class component to a
             // function, we want to invalidate the boundary.
             if (helpers.shouldInvalidateReactRefreshBoundary(helpers.getRefreshBoundarySignature(prevExports), helpers.getRefreshBoundarySignature(currentExports))) {
@@ -2012,7 +2012,7 @@ const DUMMY_REFRESH_CONTEXT = {
     }
 }
 /**
- * Adds, deletesand moves modules between chunks. This must happen before the
+ * Adds, deletes, and moves modules between chunks. This must happen before the
  * dispose phase as it needs to know which modules were removed from all chunks,
  * which we can only compute *after* taking care of added and moved modules.
  */ function updateChunksPhase(chunksAddedModules, chunksDeletedModules) {
@@ -2105,7 +2105,7 @@ function handleApply(chunkListPath, update) {
         case 'restart':
             {
                 // This indicates that there is no way to apply the update to the
-                // current state of the applicationand that the application must be
+                // current state of the application, and that the application must be
                 // restarted.
                 DEV_BACKEND.restart();
                 break;
@@ -2316,7 +2316,7 @@ let BACKEND;
             }
         },
         /**
-     * Loads the given chunkand returns a promise that resolves once the chunk
+     * Loads the given chunk, and returns a promise that resolves once the chunk
      * has been loaded.
      */ loadChunkCached (sourceType, chunkUrl) {
             return doLoadChunk(sourceType, chunkUrl);
@@ -2372,7 +2372,7 @@ let BACKEND;
         }
         resolver.retryAttempts++;
         setTimeout(()=>{
-            // if this chunk is being fetched multiple timesand one of those
+            // if this chunk is being fetched multiple times, and one of those
             // attempts succeeds. or, if this chunk has another resolver
             // mapped to it - it's safe to skip retrying.
             if (resolver.resolved || chunkResolvers.get(chunkUrl) !== resolver) {
@@ -2387,7 +2387,7 @@ let BACKEND;
         }, getChunkLoadRetryDelayMs());
     }
     /**
-   * Loads the given chunkand returns a promise that resolves once the chunk
+   * Loads the given chunk, and returns a promise that resolves once the chunk
    * has been loaded.
    */ function doLoadChunk(sourceType, chunkUrl) {
         const resolver = getOrCreateResolver(chunkUrl);
@@ -2399,7 +2399,7 @@ let BACKEND;
             // present in the DOM.
             resolver.loadingStarted = true;
             if (isCss(chunkUrl)) {
-                // CSS chunks do not register themselvesand as such must be marked as
+                // CSS chunks do not register themselves, and as such must be marked as
                 // loaded instantly.
                 resolver.resolve();
             }
@@ -2428,7 +2428,7 @@ let BACKEND;
             if (isCss(chunkUrl)) {
                 const previousLinks = document.querySelectorAll(`link[rel=stylesheet][href="${chunkUrl}"],link[rel=stylesheet][href^="${chunkUrl}?"],link[rel=stylesheet][href="${decodedChunkUrl}"],link[rel=stylesheet][href^="${decodedChunkUrl}?"]`);
                 if (previousLinks.length > 0) {
-                    // CSS chunks do not register themselvesand as such must be marked as
+                    // CSS chunks do not register themselves, and as such must be marked as
                     // loaded instantly.
                     resolver.resolve();
                 } else {
@@ -2445,7 +2445,7 @@ let BACKEND;
                             onChunkLoadError(sourceType, chunkUrl, resolver, undefined, ()=>anchor.replaceWith(createLink()));
                         };
                         link.onload = ()=>{
-                            // CSS chunks do not register themselvesand as such must be marked as
+                            // CSS chunks do not register themselves, and as such must be marked as
                             // loaded instantly.
                             resolver.resolve();
                         };
@@ -2567,7 +2567,7 @@ let DEV_BACKEND;
                     // flickering that would happen in-between removing the previous CSS and
                     // loading the new one.
                     for (const previousLink of Array.from(previousLinks))previousLink.remove();
-                    // CSS chunks do not register themselvesand as such must be marked as
+                    // CSS chunks do not register themselves, and as such must be marked as
                     // loaded instantly.
                     resolve();
                 };

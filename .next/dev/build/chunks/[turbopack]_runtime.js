@@ -167,7 +167,7 @@ contextPrototype.s = esmExport;
  * ```
  *
  * The list is a flat sequence of groups. Each group starts with the source the exports come from,
- * followed by that group's entriesand is terminated by the `0` sentinel (or the end of the list).
+ * followed by that group's entries, and is terminated by the `0` sentinel (or the end of the list).
  *
  * The group head is either a **module id**, which is instantiated here:
  *
@@ -212,7 +212,7 @@ contextPrototype.s = esmExport;
  * group, exactly as it does for {@link EsmExport}.
  *
  * Only the source descriptor's payload (value or getter) is reused. {@link esm} still defines a
- * fresh enumerable, non-configurable destination propertyand no source setter is ever forwarded.
+ * fresh enumerable, non-configurable destination property, and no source setter is ever forwarded.
  */ function esmReexport(list, id) {
     const bindings = [];
     let i = 0;
@@ -864,7 +864,7 @@ Context.prototype.F = resolveFileUrl;
 /// <reference path="./nodejs-globals.d.ts" />
 /**
  * Base Node.js runtime shared between production and development.
- * Contains chunk loading, module cachingand other non-HMR functionality.
+ * Contains chunk loading, module caching, and other non-HMR functionality.
  */ process.env.TURBOPACK = '1';
 const url = require('url');
 const moduleFactories = new Map();
@@ -982,7 +982,7 @@ const regexJsUrl = /\.js(?:\?[^#]*)?(?:#.*)?$/;
  *
  * This file contains the complete HMR implementation that's shared between
  * browser and Node.js runtimes. It manages module hot state, dependency
- * tracking, the module.hot APIand the full HMR update flow.
+ * tracking, the module.hot API, and the full HMR update flow.
  */ /**
  * The development module cache shared across the runtime.
  * Browser runtime declares this directly.
@@ -1634,7 +1634,7 @@ function formatDependencyChain(dependencyChain) {
 }
 /**
  * Internal implementation that orchestrates the full HMR update flow:
- * invalidation, disposaland application of new modules.
+ * invalidation, disposal, and application of new modules.
  *
  * @param autoAcceptRootModules - If true, root modules auto-accept updates without explicit module.hot.accept()
  */ function applyInternal(outdatedModules, outdatedDependencies, disposedModules, newModuleFactories, moduleFactories, devModuleCache, instantiateModuleFn, applyModuleFactoryNameFn, autoAcceptRootModules) {

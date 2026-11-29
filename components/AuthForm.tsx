@@ -6,7 +6,6 @@ import { useState, type FormEvent } from "react";
 import Button from "@/components/Button";
 import FormField from "@/components/FormField";
 import { useApp } from "@/context/AppContext";
-import { demoLogins } from "@/data/customers";
 import { isValidEmail, todayISO } from "@/lib/utils";
 
 interface AuthFormProps {
@@ -88,16 +87,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
         {isSignup ? "Already have an account?" : "Don’t have an account?"}{" "}
         <Link href={isSignup ? "/login" : "/signup"} className="font-semibold underline">{isSignup ? "Log in" : "Sign up here"}</Link>
       </p>
-      {!isSignup && (
-        <div className="rounded-xl bg-brand-50 p-4">
-          <p className="mb-2 text-sm font-medium text-brand-700">Demo accounts (tap to fill)</p>
-          <div className="flex flex-wrap gap-2">
-            {demoLogins.map((d) => (
-              <Button key={d.label} small variant="secondary" type="button" onClick={() => { setEmail(d.email); setPassword(d.password); setErrors({}); }}>{d.label}</Button>
-            ))}
-          </div>
-        </div>
-      )}
+
     </form>
   );
 }

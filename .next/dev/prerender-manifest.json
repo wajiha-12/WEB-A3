@@ -1,1 +1,6 @@
-{"version":4,"routes":{"/adopt/1":{},"/adopt/2":{},"/adopt/3":{},"/adopt/4":{},"/adopt/5":{},"/adopt/6":{},"/adopt/7":{},"/adopt/8":{},"/adopt/9":{},"/adopt/10":{},"/adopt/11":{},"/adopt/12":{},"/adopt/13":{},"/adopt/14":{},"/adopt/15":{},"/adopt/16":{}},"dynamicRoutes":{"/adopt/[id]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/adopt/[id]","routeRegex":"^\\/adopt\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[]}
+{
+  "version": 4,
+  "routes": {},
+  "dynamicRoutes": {},
+  "notFoundRoutes": []
+}
