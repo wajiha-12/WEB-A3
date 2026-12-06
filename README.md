@@ -95,7 +95,8 @@ Only an admin can edit or remove pets, add vets, ban customers or read the custo
 
 
 Links
-Repository: 
+Repository: https://github.com/wajiha-12/WEB-A3.git
+video: https://canva.link/ev09lhnggzmh58c
 
 Routes:
 /: shows the home page with hero featured pets and services
