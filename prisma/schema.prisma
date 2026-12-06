@@ -1,0 +1,134 @@
+// FurEver database schema (MongoDB through Prisma).
+// Apply it with `npx prisma db push` (Prisma has no migrations for MongoDB).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  VET
+  ADMIN
+}
+
+enum Species {
+  Dog
+  Cat
+  Rabbit
+  Bird
+}
+
+enum PetStatus {
+  Available
+  Pending
+  Adopted
+}
+
+enum AppointmentStatus {
+  Pending
+  Approved
+  Rejected
+  Canceled
+  Done
+}
+
+// One account per person. Customers and vets also have a profile row.
+model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+
+  customerProfile CustomerProfile?
+  vetProfile      VetProfile?
+
+  // one-to-many: a user adopts or rehomes many pets and has many appointments
+  adoptedPets     Pet[]         @relation("AdoptedBy")
+  rehomedPets     Pet[]         @relation("RehomedBy")
+  appointments    Appointment[] @relation("CustomerAppointments")
+  vetAppointments Appointment[] @relation("VetAppointments")
+}
+
+model CustomerProfile {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String  @unique @db.ObjectId
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dateOfBirth String // YYYY-MM-DD
+  phoneNumber String  @default("")
+  address     String  @default("")
+  banned      Boolean @default(false)
+}
+
+model VetProfile {
+  id              String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String  @unique @db.ObjectId
+  user            User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  experienceYears Int
+  bio             String
+  phoneNumber     String
+  active          Boolean @default(true)
+
+  // many-to-many: a vet has many specialities and a speciality has many vets
+  specialityIds String[]     @db.ObjectId
+  specialities  Speciality[] @relation(fields: [specialityIds], references: [id])
+}
+
+model Speciality {
+  id     String       @id @default(auto()) @map("_id") @db.ObjectId
+  name   String       @unique
+  vetIds String[]     @db.ObjectId
+  vets   VetProfile[] @relation(fields: [vetIds], references: [id])
+}
+
+model Pet {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  species      Species
+  breed        String
+  age          Int
+  status       PetStatus @default(Available)
+  image        String
+  description  String
+  adoptionDate String? // YYYY-MM-DD
+  createdAt    DateTime  @default(now())
+
+  adoptedById String? @db.ObjectId
+  adoptedBy   User?   @relation("AdoptedBy", fields: [adoptedById], references: [id])
+  rehomedById String? @db.ObjectId
+  rehomedBy   User?   @relation("RehomedBy", fields: [rehomedById], references: [id])
+
+  // Removing a pet also removes its appointments.
+  appointments Appointment[]
+
+  @@index([status])
+  @@index([adoptedById])
+}
+
+model Appointment {
+  id             String            @id @default(auto()) @map("_id") @db.ObjectId
+  date           String // YYYY-MM-DD
+  startTime      String // HH:MM
+  endTime        String // HH:MM
+  reason         String
+  medicalHistory String            @default("")
+  notes          String            @default("")
+  status         AppointmentStatus @default(Pending)
+  createdAt      DateTime          @default(now())
+
+  customerId String @db.ObjectId
+  customer   User   @relation("CustomerAppointments", fields: [customerId], references: [id])
+  vetId      String @db.ObjectId
+  vet        User   @relation("VetAppointments", fields: [vetId], references: [id])
+  petId      String @db.ObjectId
+  pet        Pet    @relation(fields: [petId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([vetId, date])
+}

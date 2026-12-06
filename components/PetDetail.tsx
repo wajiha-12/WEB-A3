@@ -33,7 +33,7 @@ export default function PetDetail({ id }: PetDetailProps) {
     );
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const next: typeof errors = {};
     if (!isValidPhone(phone)) 
@@ -45,7 +45,7 @@ export default function PetDetail({ id }: PetDetailProps) {
     if (Object.keys(next).length > 0) 
       return setErrors(next);
     
-    const result = adoptPet(pet!.id, phone, address.trim());
+    const result = await adoptPet(pet!.id, phone, address.trim());
     
     if (!result.ok) 
       return setErrors({ form: result.message });

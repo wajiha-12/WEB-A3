@@ -1,30 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PetDetail from "@/components/PetDetail";
-import { initialPets } from "@/data/pets";
-import { getPetById } from "@/lib/utils";
+import { prisma } from "@/lib/prisma";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-// Pets created while the app is running (ids start with "new-") only exist in
-// client state, so the server cannot check them. Every other id must be a seed pet.
-const isRuntimePet = (id: string) => id.startsWith("new-");
-
-export function generateStaticParams() {
-  return initialPets.map((p) => ({ id: p.id }));
+// Server Component: looks the pet up in the database. A malformed or unknown id shows the not found page.
+async function findPet(id: string) {
+  if (!/^[a-f\d]{24}$/i.test(id)) return null;
+  return prisma.pet.findUnique({ where: { id }, select: { name: true, age: true, breed: true, description: true } });
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const pet = getPetById(id);
-  if (!pet) return { title: isRuntimePet(id) ? "Pet details" : "Pet not found" };
+  const pet = await findPet(id);
+  if (!pet) return { title: "Pet not found" };
   return { title: pet.name, description: `${pet.name} is a ${pet.age}-year-old ${pet.breed}. ${pet.description}` };
 }
 
 export default async function PetDetailPage({ params }: PageProps) {
   const { id } = await params;
-  if (!getPetById(id) && !isRuntimePet(id)) notFound();
+  if (!(await findPet(id))) notFound();
   return <PetDetail id={id} />;
 }

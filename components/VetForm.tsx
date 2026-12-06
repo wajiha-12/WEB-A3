@@ -19,7 +19,7 @@ export default function VetForm() {
   const [notice, setNotice] = useState("");
   const set = (k: keyof State) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const err: Errors = {};
     
@@ -52,7 +52,7 @@ export default function VetForm() {
       return;
 
     
-    const result = addVet({ ...form, name: form.name.trim().startsWith("Dr.") ? form.name.trim() : `Dr. ${form.name.trim()}`, experienceYears: exp, bio: form.bio.trim() });
+    const result = await addVet({ ...form, name: form.name.trim().startsWith("Dr.") ? form.name.trim() : `Dr. ${form.name.trim()}`, experienceYears: exp, bio: form.bio.trim() });
     
     if (!result.ok) 
       return setErrors({ email: result.message });

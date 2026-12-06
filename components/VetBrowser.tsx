@@ -38,9 +38,9 @@ export default function VetBrowser({ mode }: VetBrowserProps) {
     return vets.filter((v) => !q || `${v.name} ${v.email} ${v.speciality} ${v.bio}`.toLowerCase().includes(q)).sort(sorters[sort]);
   }, [vets, query, sort]);
 
-  function confirm() {
+  async function confirm() {
     if (!target) return;
-    const result = deactivateVet(target.id);
+    const result = await deactivateVet(target.id);
     if (!result.ok) return setError(result.message);
     setNotice(`${target.name} was deactivated.`);
     setTarget(null);

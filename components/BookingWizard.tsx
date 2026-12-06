@@ -56,14 +56,16 @@ export default function BookingWizard() {
     if (Object.keys(err).length === 0) setStep(3);
   }
 
-  function submit() {
+  async function submit() {
     if (reason.trim().length < 10) 
       return setErrors({ reason: "Describe the reason in at least 10 characters." });
     
     if (!user || !pet || !vet) 
       return;
     
-    setBooked(bookAppointment({ userId: user.id, userName: user.name, vetId: vet.id, petId: pet.id, petName: pet.name, date, startTime: start, endTime: end, reason: reason.trim(), medicalHistory: history.trim() }));
+    const result = await bookAppointment({ userId: user.id, userName: user.name, vetId: vet.id, petId: pet.id, petName: pet.name, date, startTime: start, endTime: end, reason: reason.trim(), medicalHistory: history.trim() });
+    if (result.appointment) setBooked(result.appointment);
+    else setErrors({ reason: result.message });
   }
 
   if (booked && vet) {

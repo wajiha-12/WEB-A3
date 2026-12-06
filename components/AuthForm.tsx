@@ -26,7 +26,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const [errors, setErrors] = useState<Errors>({});
   const [signedUp, setSignedUp] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const err: Errors = {};
     if (isSignup && name.trim().length < 2) 
@@ -50,19 +50,20 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
    
     if (isSignup) {
-      const result = signup({ name: name.trim(), email, password, dateOfBirth });
+      const result = await signup({ name: name.trim(), email, password, dateOfBirth });
    
       if (!result.ok) 
         return setErrors({ email: result.message });
       
       return setSignedUp(true);
     }
-    const result = login(email, password);
+    const result = await login(email, password);
     
     if (!result.ok) 
       return setErrors({ form: result.message });
     
-    router.push("/welcome");
+    const back = new URLSearchParams(window.location.search).get("callbackUrl");
+    router.push(back && back.startsWith("/") && !back.startsWith("//") ? back : "/welcome");
   }
 
   if (signedUp) {

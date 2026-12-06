@@ -47,7 +47,7 @@ export default function AppointmentList({ role, statuses, mode, emptyMessage, ne
   function openEdit(a: Appointment) { setToEdit(a); setDate(a.date); setStart(a.startTime); setEnd(a.endTime); setErrors({}); }
   function openComplete(a: Appointment) { setToComplete(a); setNotes(a.notes); setErrors({}); }
 
-  function saveEdit() {
+  async function saveEdit() {
     const err: Record<string, string> = {};
     if (!date || date < todayISO()) 
       err.date = "Pick today or a future date.";
@@ -66,7 +66,7 @@ export default function AppointmentList({ role, statuses, mode, emptyMessage, ne
     if (Object.keys(err).length > 0 || !toEdit) 
       return;
     
-    const result = rescheduleAppointment(toEdit.id, date, start, end);
+    const result = await rescheduleAppointment(toEdit.id, date, start, end);
     
     if (!result.ok) 
       return setErrors({ form: result.message });
